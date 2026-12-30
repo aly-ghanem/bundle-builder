@@ -1,0 +1,97 @@
+.card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 250ms;
+}
+
+.selected {
+  box-shadow: inset 0 0 0 2px rgb(78 47 210 / 70%);
+}
+
+/* Photos of every color share one grid cell, so switching never resizes the card. */
+.media {
+  position: relative;
+  display: grid;
+  flex: 0 0 101px;
+  align-items: center;
+}
+
+.image {
+  width: 100%;
+  max-height: 151px;
+  grid-area: 1 / 1;
+  object-fit: contain;
+  opacity: 0;
+  transition:
+    opacity 250ms,
+    scale 250ms;
+}
+
+.image[data-active='true'] {
+  opacity: 1;
+}
+
+.card:hover .image {
+  scale: 1.04;
+}
+
+.badge {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.details {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.6px;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+}
+
+.link {
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  min-height: 28px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer > :last-child {
+  margin-left: auto;
+}

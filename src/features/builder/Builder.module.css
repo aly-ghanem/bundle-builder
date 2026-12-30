@@ -1,0 +1,50 @@
+.builder {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.cell {
+  display: flex;
+  width: calc(50% - 7.5px);
+}
+
+.next {
+  align-self: center;
+  min-height: 39px;
+  padding: 5px 24px;
+  border: 1px solid var(--purple);
+  border-radius: 7px;
+  color: var(--purple);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.next:hover {
+  background: var(--purple);
+  color: var(--white);
+}
+
+@media (max-width: 719px) {
+  .cell {
+    width: 100%;
+  }
+}
+
+@media (max-width: 599px) {
+  .builder {
+    gap: 10px;
+  }
+}
