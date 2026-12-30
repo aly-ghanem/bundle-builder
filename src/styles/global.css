@@ -1,0 +1,120 @@
+:root {
+  /* Gilroy is the design's font but is commercial, so Urbanist stands in for it. */
+  --font: 'Gilroy', 'Urbanist Variable', system-ui, sans-serif;
+
+  --purple: #4e2fd2;
+  --purple-dark: #3f24b3;
+  --teal: #0aa288;
+  --red: #d8392b;
+  --link: #0000ee;
+  --panel: #edf4ff;
+  --white: #ffffff;
+
+  --ink: #0b0d10;
+  --text: #1f1f1f;
+  --text-soft: rgb(31 31 31 / 75%);
+  --text-muted: #484848;
+  --price: #575757;
+  --gray-200: #f0f4f7;
+  --gray-300: #e6ebf0;
+  --gray-400: #ced6de;
+  --gray-500: #a8b2bd;
+  --gray-600: #6f7882;
+  --gray-700: #525963;
+
+  --hairline: var(--text);
+}
+
+/* 1x screens round 0.5px borders up to 1px, so halve their strength instead. */
+@media (max-resolution: 1.49dppx) {
+  :root {
+    --hairline: rgb(31 31 31 / 50%);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
