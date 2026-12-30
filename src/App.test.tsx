@@ -29,6 +29,18 @@ describe('bundle builder', () => {
     expect(review().getByText(/saving \$50\.92/)).toBeInTheDocument();
   });
 
+  it('links each card to its own Wyze product page', () => {
+    render(<App catalog={catalog} />);
+    const links = screen.getAllByRole('link', { name: /^Learn More/ });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      'https://www.wyze.com/products/wyze-cam',
+      'https://www.wyze.com/products/wyze-cam-pan',
+      'https://www.wyze.com/products/wyze-cam-floodlight',
+      'https://www.wyze.com/products/wyze-duo-cam-doorbell',
+      'https://www.wyze.com/products/wyze-battery-cam-pro',
+    ]);
+  });
+
   it('keeps card and review steppers in sync, in both directions', async () => {
     render(<App catalog={catalog} />);
     await user.click(card('Wyze Cam v4').getByRole('button', { name: /^Add one/ }));

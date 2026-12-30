@@ -72,7 +72,7 @@
           "image": "cam-v4-black-photo.webp"
         }
       ],
-      "learnMoreUrl": "https://www.wyze.com/"
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam"
     },
     {
       "id": "cam-pan-v3",
@@ -100,7 +100,7 @@
           "image": "cam-pan-v3-black-photo.webp"
         }
       ],
-      "learnMoreUrl": "https://www.wyze.com/"
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam-pan"
     },
     {
       "id": "cam-floodlight-v2",
@@ -127,7 +127,7 @@
           "image": "cam-floodlight-v2-black-photo.webp"
         }
       ],
-      "learnMoreUrl": "https://www.wyze.com/"
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-cam-floodlight"
     },
     {
       "id": "duo-cam-doorbell",
@@ -139,7 +139,7 @@
       "price": {
         "amount": 6998
       },
-      "learnMoreUrl": "https://www.wyze.com/"
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-duo-cam-doorbell"
     },
     {
       "id": "battery-cam-pro",
@@ -164,7 +164,7 @@
           "image": "battery-cam-pro-black-photo.webp"
         }
       ],
-      "learnMoreUrl": "https://www.wyze.com/"
+      "learnMoreUrl": "https://www.wyze.com/products/wyze-battery-cam-pro"
     },
     {
       "id": "cam-unlimited",

@@ -44,6 +44,5 @@ All state is one map of quantities per product and color (`cam-v4:white`). Cards
 
 ## Not finished
 
-- "Learn More" links all go to wyze.com, because the design gives no destinations.
 - Checkout shows a summary and places no order.
 - The app needs its server, so static-only hosting won't work.
