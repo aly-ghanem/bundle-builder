@@ -1,0 +1,32 @@
+.message {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Stays invisible at first, so a fast response doesn't flash a message. */
+.loading {
+  animation: appear 200ms 400ms both;
+}
+
+.retry {
+  min-height: 39px;
+  padding: 5px 24px;
+  border: 1px solid var(--purple);
+  border-radius: 7px;
+  color: var(--purple);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

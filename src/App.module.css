@@ -1,0 +1,44 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 768px) minmax(360px, 399px);
+  align-items: start;
+  justify-content: center;
+  gap: 29px;
+  padding: 49px 24px;
+}
+
+/* The desktop design has no heading, but the page still needs one. */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1179px) {
+  .page {
+    grid-template-columns: minmax(0, 768px);
+  }
+}
+
+@media (max-width: 599px) {
+  .page {
+    gap: 20px;
+    padding: 31px 0 0;
+  }
+
+  .heading {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+  }
+}
