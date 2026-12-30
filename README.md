@@ -31,8 +31,8 @@ All state is one map of quantities per product and color (`cam-v4:white`). Cards
 
 ## Decisions and tradeoffs
 
-- **Pan v3 price:** the card shows $34.98, but the review panel shows $47.98 for two, and the $187.89 total depends on that. I matched the design with a separate `bundlePrice`. In a real project I would ask which is right.
-- **Totals:** as in the design, the total includes the first month of the plan, and the struck-through total leaves out shipping. The financing line has no formula in the design, so it is a fixed share of the total.
+- **Pan v3 price:** the design shows $34.98 on the card but $47.98 for two in the review panel. I used the card price everywhere, so two cost $69.96 and the starting total is $209.87 instead of the design's $187.89. The savings stay at $50.92.
+- **Totals:** as in the design, the total includes the first month of the plan, and the struck-through total leaves out shipping. The financing line has no formula in the design, so it is a fixed share of the total, taken from the design's own figures.
 - **Minus button:** the Cam v4 card draws it disabled at 1. Here it is disabled only at 0, so items can be removed.
 - **Steps 2 to 4:** they have no open design, so they reuse the product card with the products from the review panel. The last step has no "Next" button because nothing follows it.
 - **Color names** appear in the review panel unless only the default color is chosen.

@@ -23,7 +23,7 @@ describe('bundle builder', () => {
     expect(header('Choose your cameras')).toHaveTextContent('2 selected');
     expect(header('^Choose your plan')).toHaveAttribute('aria-expanded', 'false');
     expect(header('^Choose your plan')).not.toHaveTextContent('selected');
-    for (const text of ['$187.89', '$238.81', 'as low as $19.19/mo']) {
+    for (const text of ['$209.87', '$260.79', 'as low as $21.44/mo']) {
       expect(review().getByText(text, outsideDialog)).toBeInTheDocument();
     }
     expect(review().getByText(/saving \$50\.92/)).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe('bundle builder', () => {
     render(<App catalog={catalog} />);
     await user.click(card('Wyze Cam v4').getByRole('button', { name: /^Add one/ }));
     expect(quantity(review(), 'Wyze Cam v4')).toBe('2');
-    expect(review().getByText('$215.87', outsideDialog)).toBeInTheDocument();
+    expect(review().getByText('$237.85', outsideDialog)).toBeInTheDocument();
 
     const remove = () => review().getByRole('button', { name: 'Remove one Wyze Cam v4' });
     await user.click(remove());
@@ -109,7 +109,7 @@ describe('bundle builder', () => {
     await user.click(screen.getByRole('button', { name: 'Checkout' }));
     const dialog = within(screen.getByRole('dialog', { name: 'Your system is ready!' }));
     expect(dialog.getAllByRole('listitem')).toHaveLength(6);
-    expect(dialog.getByText('$187.89')).toBeInTheDocument();
+    expect(dialog.getByText('$209.87')).toBeInTheDocument();
     expect(dialog.getByText(/no order was placed/)).toBeInTheDocument();
   });
 });

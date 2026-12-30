@@ -60,7 +60,6 @@ export function getTotals(catalog: Catalog, sections: ReviewSection[]): Totals {
 }
 
 function linesFor(product: Product, selection: Selection): ReviewLine[] {
-  const unit = product.bundlePrice ?? product.price;
   const shared = { product, maxQuantity: maxQuantityOf(product) };
   const baseImage = product.thumbnail ?? product.image;
 
@@ -68,7 +67,13 @@ function linesFor(product: Product, selection: Selection): ReviewLine[] {
     const quantity = quantityOf(selection, product.id);
     if (quantity === 0) return [];
     return [
-      { ...shared, sku: product.id, image: baseImage, quantity, price: multiply(unit, quantity) },
+      {
+        ...shared,
+        sku: product.id,
+        image: baseImage,
+        quantity,
+        price: multiply(product.price, quantity),
+      },
     ];
   }
 
@@ -86,7 +91,7 @@ function linesFor(product: Product, selection: Selection): ReviewLine[] {
     variantLabel: onlyDefault ? undefined : variant.label,
     image: variant.id === defaultId ? baseImage : (variant.image ?? variant.swatch),
     quantity,
-    price: multiply(unit, quantity),
+    price: multiply(product.price, quantity),
   }));
 }
 

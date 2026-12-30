@@ -13,9 +13,9 @@ const lines = (selection: Selection) =>
 const product = (id: string) => catalog.products.find((item) => item.id === id)!;
 
 describe('seeded system', () => {
-  it('adds up to the totals in the design', () => {
+  it('adds up the starting totals', () => {
     const totals = getTotals(catalog, getReviewSections(catalog, catalog.seed));
-    expect(totals).toEqual({ total: 18789, compareAt: 23881, savings: 5092, monthly: 1919 });
+    expect(totals).toEqual({ total: 20987, compareAt: 26079, savings: 5092, monthly: 2144 });
   });
 
   it('matches the design counts and groups', () => {

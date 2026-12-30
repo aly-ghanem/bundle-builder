@@ -29,8 +29,6 @@ export interface Product {
   thumbnail?: string;
   /** Unit price shown on the product card. */
   price: Price;
-  /** Unit price charged in the review panel, when it differs from the card. */
-  bundlePrice?: Price;
   variants?: Variant[];
   maxQuantity?: number;
   /** Quantity is fixed at its seeded value. */
