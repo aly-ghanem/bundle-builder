@@ -1,0 +1,226 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 15px;
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.eyebrow {
+  padding: 0 15px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+/* The design's content is 350px wide, 20px in from the left of a 399px panel. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 29px 31px 20px;
+}
+
+.heading {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  outline: none;
+}
+
+.intro {
+  margin: 5px 0 10px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+}
+
+/* Spacing is padding, not gap, so it closes along with a removed line or group. */
+.section {
+  padding: 15px 0 10px;
+  border-top: 1px solid var(--gray-400);
+}
+
+.label {
+  margin-bottom: 8px;
+  color: var(--gray-500);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.lines {
+  margin-bottom: -12px;
+}
+
+.shipping {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.shipping > :last-child {
+  margin-left: auto;
+}
+
+.shippingIcon {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.checkout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.totals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.financing {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: -0.02em;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compareAt {
+  color: var(--gray-600);
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.grandTotal {
+  color: var(--purple);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.savings {
+  min-height: 12px;
+  margin: 14px 0 4px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06px;
+  text-align: center;
+}
+
+.checkoutButton {
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+  transition:
+    background-color 150ms,
+    scale 150ms;
+}
+
+.checkoutButton:active {
+  scale: 0.98;
+}
+
+.checkoutButton:hover {
+  background: var(--purple-dark);
+}
+
+.save {
+  align-self: center;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 17px;
+  text-decoration: underline;
+}
+
+.save:hover {
+  color: var(--purple);
+}
+
+/* Sits in the panel's bottom padding so messages never move the layout. */
+.notice {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.noticeText {
+  display: block;
+  animation: rise 250ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Stacked tablet layout: line items beside the totals. */
+@media (min-width: 720px) and (max-width: 1179px) {
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 32px;
+    padding-right: 20px;
+  }
+
+  .checkout {
+    align-self: start;
+  }
+}
+
+@media (max-width: 599px) {
+  .panel {
+    border-radius: 0;
+  }
+
+  .content {
+    padding-right: 20px;
+  }
+}

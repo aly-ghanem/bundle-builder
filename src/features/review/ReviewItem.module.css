@@ -1,0 +1,47 @@
+.item {
+  display: flex;
+  min-height: 53px;
+  padding-bottom: 12px;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: var(--white);
+  object-fit: cover;
+}
+
+.name {
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.005em;
+}
+
+.price {
+  min-width: 45px;
+}
+
+.plan {
+  display: flex;
+  height: 36px;
+  padding-bottom: 12px;
+  align-items: center;
+  gap: 3px;
+}
+
+.planName {
+  flex: 1;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.accent {
+  color: var(--purple);
+}

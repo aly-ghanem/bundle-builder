@@ -1,0 +1,145 @@
+.dialog {
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  margin: auto;
+  background: var(--white);
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition:
+    opacity 250ms,
+    transform 250ms cubic-bezier(0.2, 0, 0, 1),
+    overlay 250ms allow-discrete,
+    display 250ms allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.dialog::backdrop {
+  background: rgb(11 13 16 / 50%);
+  opacity: 0;
+  transition:
+    opacity 250ms,
+    overlay 250ms allow-discrete,
+    display 250ms allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 24px 24px;
+}
+
+.check {
+  fill: none;
+  stroke: var(--teal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.ring,
+.tick {
+  stroke-dasharray: 1;
+}
+
+.dialog[open] .ring {
+  animation: draw 500ms 150ms ease-out both;
+}
+
+.dialog[open] .tick {
+  animation: draw 300ms 550ms ease-out both;
+}
+
+/* Hidden at the very start, or the rounded line ends would show as a dot. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.heading {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.6px;
+}
+
+.lines {
+  width: 100%;
+  padding: 12px 0;
+  border: solid var(--gray-400);
+  border-width: 1px 0;
+}
+
+.line,
+.total {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.total {
+  align-items: baseline;
+  font-size: 18px;
+}
+
+.total strong {
+  color: var(--purple);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.close {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.close:hover {
+  background: var(--purple-dark);
+}
